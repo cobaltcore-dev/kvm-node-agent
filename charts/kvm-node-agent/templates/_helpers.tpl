@@ -31,13 +31,23 @@ Create chart name and version as used by the chart label.
 {{- end }}
 
 {{/*
+Create a name from the full name and a suffix, keeping the result within 63 characters.
+*/}}
+{{- define "kvm-node-agent.fullnameWithSuffix" -}}
+{{- $root := index . 0 -}}
+{{- $suffix := index . 1 -}}
+{{- $prefix := include "kvm-node-agent.fullname" $root | trunc (int (sub 62 (len $suffix))) | trimSuffix "-" }}
+{{- printf "%s-%s" $prefix $suffix | trunc 63 | trimSuffix "-" }}
+{{- end }}
+
+{{/*
 Common labels
 */}}
 {{- define "kvm-node-agent.labels" -}}
 helm.sh/chart: {{ include "kvm-node-agent.chart" . }}
 {{ include "kvm-node-agent.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
-app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+app.kubernetes.io/version: {{ .Chart.AppVersion | replace "+" "_" | trunc 63 | trimSuffix "-" | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
