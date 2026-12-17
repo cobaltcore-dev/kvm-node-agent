@@ -13,7 +13,7 @@ require (
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/onsi/ginkgo/v2 v2.34.0
 	github.com/onsi/gomega v1.44.0
-	github.com/sapcc/go-api-declarations v1.25.1
+	github.com/sapcc/go-api-declarations v1.26.0
 	github.com/stretchr/testify v1.12.1
 	k8s.io/api v0.37.2
 	k8s.io/apimachinery v0.37.2
